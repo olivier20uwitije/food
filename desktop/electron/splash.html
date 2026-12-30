@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UniMeal</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: #eaf2ff;
+        background:
+          radial-gradient(circle at 20% 10%, rgba(56, 189, 248, 0.18), transparent 42%),
+          radial-gradient(circle at 80% 90%, rgba(250, 204, 21, 0.14), transparent 40%),
+          #0b2545;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .logo {
+        width: 92px;
+        height: 92px;
+        border-radius: 22px;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+        -webkit-app-region: drag;
+      }
+      h1 {
+        margin: 22px 0 6px;
+        font-size: 25px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+      p {
+        margin: 0;
+        font-size: 13px;
+        color: #a9c2e4;
+      }
+      .spinner {
+        margin-top: 28px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 3px solid rgba(255, 255, 255, 0.16);
+        border-top-color: #38bdf8;
+        animation: spin 0.9s linear infinite;
+      }
+      #status {
+        margin-top: 14px;
+        min-height: 18px;
+        font-size: 12px;
+        color: #c9dcf5;
+      }
+      .footer {
+        position: absolute;
+        bottom: 16px;
+        font-size: 11px;
+        color: #7f9bc0;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <img class="logo" src="../assets/icon-256.png" alt="UniMeal" />
+    <h1>UniMeal</h1>
+    <p>University Meal Card &amp; Information System</p>
+    <div class="spinner"></div>
+    <div id="status">Preparing the desktop application...</div>
+    <div class="footer">Uses your existing XAMPP MySQL/MariaDB database</div>
+  </body>
+</html>

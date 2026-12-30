@@ -1,0 +1,44 @@
+﻿# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+tmp/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env.production.example
+!.env.migration.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.cer
+*.der
+
+# Database backups and dumps (never commit customer data)
+backups/
+*.dump
+*.bak
+
+# Desktop build artifacts
+desktop/engine/
+desktop/release/
+desktop/out/
+desktop/build/
+
+# Logs and local runtime files
+*.log
+logs/
+mysql.pid
+mysqld.dmp
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

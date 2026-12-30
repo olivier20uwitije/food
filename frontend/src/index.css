@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-navy-900 antialiased dark:bg-navy-950 dark:text-navy-100;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-gold-200 text-navy-950;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold-500 ring-offset-2 ring-offset-white dark:ring-offset-navy-950;
+  }
+}
+
+@layer components {
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-navy-800 dark:text-navy-200;
+  }
+
+  .field-input {
+    @apply w-full rounded-xl border border-navy-200 bg-white px-3.5 py-2.5 text-sm text-navy-900 shadow-sm transition placeholder:text-navy-300 focus:border-navy-500 focus:outline-none focus:ring-2 focus:ring-navy-500/15 disabled:cursor-not-allowed disabled:bg-navy-50 disabled:text-navy-400 dark:border-navy-700 dark:bg-navy-900 dark:text-navy-100 dark:placeholder:text-navy-500 dark:disabled:bg-navy-800 dark:disabled:text-navy-500;
+  }
+
+  .field-error {
+    @apply mt-1.5 text-xs font-medium text-red-600 dark:text-red-400;
+  }
+
+  .data-table {
+    @apply w-full min-w-[640px] border-collapse text-left text-sm;
+  }
+
+  .data-table thead th {
+    @apply whitespace-nowrap border-b border-navy-100 bg-navy-50/70 px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-navy-500 dark:border-navy-800 dark:bg-navy-900/60 dark:text-navy-400;
+  }
+
+  .data-table tbody td {
+    @apply border-b border-navy-50 px-4 py-3.5 align-middle text-navy-700 dark:border-navy-800/70 dark:text-navy-300;
+  }
+
+  .data-table tbody tr {
+    @apply transition hover:bg-navy-50/50 dark:hover:bg-navy-800/40;
+  }
+
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #c6d7ea transparent;
+  }
+
+  .scroll-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background-color: #c6d7ea;
+    border-radius: 9999px;
+  }
+}

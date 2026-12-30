@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UniMeal - Startup problem</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: #eaf2ff;
+        background:
+          radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.16), transparent 40%),
+          radial-gradient(circle at 90% 92%, rgba(250, 204, 21, 0.1), transparent 38%),
+          #0b2545;
+      }
+      main {
+        max-width: 660px;
+        margin: 0 auto;
+        padding: 34px 34px 30px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      header img {
+        width: 54px;
+        height: 54px;
+        border-radius: 13px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+      }
+      header h1 {
+        margin: 0;
+        font-size: 21px;
+      }
+      header p {
+        margin: 3px 0 0;
+        font-size: 12px;
+        color: #93b0d6;
+      }
+      .card {
+        margin-top: 26px;
+        padding: 22px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        background: rgba(7, 24, 46, 0.55);
+      }
+      .message {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.55;
+        font-weight: 600;
+      }
+      .detail {
+        margin: 12px 0 0;
+        font-size: 13px;
+        line-height: 1.55;
+        color: #b4c9e6;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .services {
+        display: flex;
+        gap: 10px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 11px;
+        border-radius: 999px;
+        font-size: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #64748b;
+      }
+      .dot.on {
+        background: #34d399;
+        box-shadow: 0 0 9px rgba(52, 211, 153, 0.75);
+      }
+      .dot.off {
+        background: #f87171;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 22px;
+        flex-wrap: wrap;
+      }
+      button {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 9px;
+        padding: 10px 16px;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        color: #eaf2ff;
+        background: rgba(255, 255, 255, 0.07);
+        cursor: pointer;
+      }
+      button:hover {
+        background: rgba(255, 255, 255, 0.13);
+      }
+      button.primary {
+        background: #0ea5e9;
+        border-color: #0ea5e9;
+        color: #04121f;
+      }
+      button.primary:hover {
+        background: #38bdf8;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      details {
+        margin-top: 22px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 16px;
+        font-size: 12px;
+        color: #9db5d4;
+      }
+      summary {
+        cursor: pointer;
+        color: #c7d9f0;
+      }
+      pre {
+        margin: 10px 0 0;
+        padding: 12px;
+        max-height: 170px;
+        overflow: auto;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.28);
+        color: #cfe1f7;
+        font-size: 11px;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .hint {
+        margin: 16px 0 0;
+        font-size: 12px;
+        line-height: 1.6;
+        color: #8fa9cb;
+      }
+      .hint code {
+        color: #d7e7fb;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="../assets/icon-256.png" alt="UniMeal" />
+        <div>
+          <h1>UniMeal could not start</h1>
+          <p>Your existing database and files have not been changed.</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <p class="message" id="message">UniMeal could not start.</p>
+        <p class="detail" id="detail"></p>
+
+        <div class="services" id="services" hidden>
+          <span class="pill"><span class="dot off" id="mysql-dot"></span><span id="mysql-label">MySQL</span></span>
+          <span class="pill"><span class="dot off" id="apache-dot"></span><span id="apache-label">Apache</span></span>
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="retry">Retry</button>
+          <button id="start-mysql" hidden>Start MySQL</button>
+          <button id="logs">Open logs</button>
+          <button id="quit">Quit</button>
+        </div>
+
+        <p class="hint">
+          XAMPP password or port changes can be set in
+          <code>%APPDATA%\UniMeal\.env</code> (for example <code>DB_PASSWORD=</code> and
+          <code>DB_PORT=3306</code>). UniMeal never creates, resets, or deletes your database.
+        </p>
+
+        <details>
+          <summary>Technical details</summary>
+          <pre id="backend-log"></pre>
+        </details>
+      </section>
+    </main>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const api = window.unimealDesktop;
+
+      function setService(name, running, known) {
+        const dot = $(`${name}-dot`);
+        const label = $(`${name}-label`);
+        if (!dot || !label) return;
+        dot.className = `dot ${running ? 'on' : known ? 'off' : ''}`;
+        label.textContent = name === 'mysql'
+          ? `MySQL/MariaDB: ${running ? 'running' : known ? 'stopped' : 'unknown'}`
+          : `Apache: ${running ? 'running' : known ? 'stopped' : 'not detected (not required)'}`;
+      }
+
+      function render(data) {
+        if (!data) return;
+        $('message').textContent = data.message || 'UniMeal could not start.';
+        $('detail').textContent = data.detail || '';
+        $('backend-log').textContent = data.backendLog || 'No additional details were recorded.';
+        $('start-mysql').hidden = !data.xamppFound;
+        if (data.services) {
+          $('services').hidden = false;
+          setService('mysql', Boolean(data.services.mysql), true);
+          setService('apache', Boolean(data.services.apache), true);
+        }
+        if (data.logPath) $('logs').title = data.logPath;
+      }
+
+      async function withBusy(button, busyText, task) {
+        const original = button.textContent;
+        button.disabled = true;
+        button.textContent = busyText;
+        try {
+          return await task();
+        } finally {
+          button.disabled = false;
+          button.textContent = original;
+        }
+      }
+
+      $('retry').addEventListener('click', () => withBusy($('retry'), 'Retrying...', () => api.retry()));
+      $('start-mysql').addEventListener('click', () =>
+        withBusy($('start-mysql'), 'Starting MySQL...', async () => {
+          const result = await api.startMySQL();
+          if (result && result.ok === false && result.message) {
+            $('detail').textContent = result.message;
+          }
+        })
+      );
+      $('logs').addEventListener('click', () => api.openLogs());
+      $('quit').addEventListener('click', () => api.quit());
+
+      if (api) {
+        api.onError(render);
+        api.getError().then(render).catch(() => {});
+      }
+    </script>
+  </body>
+</html>

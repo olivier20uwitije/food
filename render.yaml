@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: unimeal-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 20.19.0
+      - key: CLIENT_URL
+        sync: false
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: DB_SSL_CA
+        sync: false
+      - key: DB_SSL_REJECT_UNAUTHORIZED
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      - key: QR_SECRET
+        generateValue: true
+      - key: QR_TOKEN_TTL_SECONDS
+        value: "120"
+      - key: BACKUP_CODE_TTL_SECONDS
+        value: "180"
+      - key: BACKUP_CODE_MAX_ATTEMPTS
+        value: "5"
+      - key: ENFORCE_MEAL_WINDOWS
+        value: "false"

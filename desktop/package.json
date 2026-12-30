@@ -1,0 +1,73 @@
+{
+  "name": "unimeal-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UniMeal desktop application for Windows",
+  "main": "electron/main.js",
+  "author": "UniMeal",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "smoke": "electron . --smoke-test",
+    "make-icons": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-icons.ps1",
+    "build:frontend": "npm --prefix ../frontend run build",
+    "prepare-engine": "node scripts/prepare-engine.js",
+    "dist": "npm run build:frontend && npm run prepare-engine && electron-builder --win nsis",
+    "dist:dir": "npm run build:frontend && npm run prepare-engine && electron-builder --win dir"
+  },
+  "devDependencies": {
+    "electron": "45.3.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "rw.ac.university.unimeal",
+    "productName": "UniMeal",
+    "copyright": "Copyright © 2026 UniMeal",
+    "asar": true,
+    "npmRebuild": false,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "engine",
+        "to": "engine",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "UniMeal-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "UniMeal",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    }
+  }
+}
